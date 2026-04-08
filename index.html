@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>FUEGO Y CENIZAS | Poema de Hombre</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0c10 0%, #1a1f2c 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Montserrat', 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+            cursor: default;
+        }
+
+        /* contenedor principal - estilo rudo pero elegante */
+        .story-container {
+            max-width: 1200px;
+            width: 100%;
+            background: #0f1117;
+            border-radius: 28px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(180, 70, 70, 0.3);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(2px);
+        }
+
+        /* cabecera con tono masculino / pasional */
+        .poem-header {
+            background: #1a0e12;
+            background-image: repeating-linear-gradient(45deg, rgba(200, 60, 60, 0.05) 0px, rgba(200, 60, 60, 0.05) 2px, transparent 2px, transparent 8px);
+            padding: 1.6rem 1rem;
+            text-align: center;
+            border-bottom: 3px solid #c44536;
+            position: relative;
+        }
+
+        .poem-header h1 {
+            font-family: 'Montserrat', 'Segoe UI', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #e6c8a3;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.6), 0 0 5px #a02b2b;
+            text-transform: uppercase;
+        }
+
+        .poem-header p {
+            font-size: 0.9rem;
+            color: #bc8f6b;
+            letter-spacing: 2px;
+            font-weight: 500;
+            margin-top: 0.6rem;
+            font-style: normal;
+            text-transform: uppercase;
+        }
+
+        /* layout principal */
+        .interactive-story {
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 2rem 2rem 2rem;
+            gap: 1.8rem;
+        }
+
+        @media (min-width: 768px) {
+            .interactive-story {
+                flex-direction: row;
+                gap: 2.2rem;
+                align-items: stretch;
+            }
+        }
+
+        /* imagen con estilo vintage/cine negro */
+        .image-area {
+            flex: 1.2;
+            background: #07090e;
+            border-radius: 20px;
+            padding: 0.8rem;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+            border: 1px solid #33221e;
+        }
+
+        .image-frame {
+            border-radius: 16px;
+            overflow: hidden;
+            background: #000;
+            box-shadow: inset 0 0 0 1px #b5433a, 0 8px 16px rgba(0,0,0,0.3);
+        }
+
+        .story-image {
+            width: 100%;
+            height: auto;
+            max-height: 380px;
+            object-fit: cover;
+            display: block;
+            filter: contrast(1.05) brightness(0.95);
+            transition: all 0.4s ease;
+        }
+
+        .image-area:hover .story-image {
+            filter: contrast(1.1) brightness(1.02);
+            transform: scale(1.01);
+        }
+
+        .image-caption {
+            font-size: 0.75rem;
+            margin-top: 0.9rem;
+            text-align: center;
+            color: #a0694e;
+            font-family: monospace;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        /* poema de tono varonil, versos directos */
+        .poem-area {
+            flex: 1.5;
+            background: #0c0e14;
+            border-radius: 20px;
+            padding: 1.6rem 2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.03);
+            border: 1px solid #2d2223;
+        }
+
+        .verse-box {
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .poem-text {
+            font-size: 1.25rem;
+            line-height: 1.65;
+            color: #ddd2c0;
+            font-weight: 500;
+            text-align: left;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 1.2rem;
+            border-radius: 20px;
+            border-left: 4px solid #c44536;
+            transition: opacity 0.25s ease;
+        }
+
+        .poem-text p {
+            margin: 0.6rem 0;
+        }
+
+        .poem-text strong {
+            color: #e07a5f;
+            font-weight: 700;
+        }
+
+        .poem-text em {
+            color: #c48463;
+            font-style: italic;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 1rem 0 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .verse-counter {
+            background: #1f1517;
+            padding: 0.25rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #e2a37e;
+            border: 1px solid #522e26;
+            letter-spacing: 1px;
+        }
+
+        .romantic-note {
+            font-size: 0.7rem;
+            color: #9c7a64;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        /* botones - estilo robusto */
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: #191c24;
+            border: 1px solid #733f34;
+            padding: 0.7rem 1.8rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-radius: 40px;
+            color: #e2bc9a;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Montserrat', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: #872e22;
+            border-color: #bc4a38;
+            color: #fff0e0;
+            box-shadow: 0 2px 8px rgba(180, 50, 40, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: #a23d2e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(160, 50, 40, 0.4);
+        }
+
+        .btn-secondary {
+            background: #12151e;
+            border-color: #4f2f28;
+        }
+
+        .btn-secondary:hover {
+            background: #242936;
+            transform: translateY(-2px);
+            border-color: #b55a48;
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+        }
+
+        /* footer con frase audaz */
+        .story-footer {
+            background: #0b0d12;
+            text-align: center;
+            padding: 1rem;
+            color: #b18468;
+            font-size: 0.75rem;
+            border-top: 1px solid #2c1e1b;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .footer-flame {
+            display: inline-block;
+            animation: flicker 1.5s infinite;
+            margin: 0 6px;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.7; text-shadow: 0 0 2px #c24a34; }
+            50% { opacity: 1; text-shadow: 0 0 8px #e0684a; }
+            100% { opacity: 0.7; text-shadow: 0 0 2px #a03a28; }
+        }
+
+        /* deshabilitar botones visual */
+        .btn:disabled {
+            opacity: 0.5;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 650px) {
+            .poem-header h1 { font-size: 1.8rem; }
+            .poem-text { font-size: 1rem; }
+            .interactive-story { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="story-container">
+    <div class="poem-header">
+        <h1>▸ FUEGO EN LAS VENAS ◂</h1>
+        <p>Un hombre, una mujer, un amor que no pide permiso</p>
+    </div>
+
+    <div class="interactive-story">
+        <div class="image-area">
+            <div class="image-frame">
+                <img id="romanceImage" class="story-image" src="https://picsum.photos/id/170/500/420" alt="retrato intenso">
+            </div>
+            <div class="image-caption" id="imgCredits">⚔️ el fuego interior ⚔️</div>
+        </div>
+
+        <div class="poem-area">
+            <div class="verse-box">
+                <div id="poemDisplay" class="poem-text">
+                    <p>Cargando versos de acero y ceniza...</p>
+                </div>
+                <div class="progress-info">
+                    <span class="verse-counter" id="verseCounter">CANTO I · VII</span>
+                    <span class="romantic-note" id="romanticHint">⚡ DESAFÍA EL SILENCIO ⚡</span>
+                </div>
+                <div class="button-group">
+                    <button id="prevBtn" class="btn btn-secondary">◀ ANTERIOR</button>
+                    <button id="nextBtn" class="btn btn-primary">SIGUIENTE ▶</button>
+                </div>
+                <div class="button-group">
+                    <button id="resetBtn" class="btn btn-secondary">⟳ REINICIAR</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="story-footer">
+        <span class="footer-flame">✦</span>  VERSOS DE HOMBRE: NI SUPLICO, NI ESPERO, TE ELIJO  <span class="footer-flame">✦</span>
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    // POEMA CON ESTILO MASCULINO: 7 fragmentos de amor pasional, 
+    // sin cursilería empalagosa. Tono fuerte, visceral y sincero.
+    // ============================================================
+    const poemVerses = [
+        {
+            text: `<p>No sé si fue tu forma de mirarme,<br>como si el mundo entero <strong>se incendiara sin aviso</strong>.<br>Pero en ese instante entendí que mi pecho<br>ya no me pertenecía por completo.</p><p>Eras peligro, y aun así, quería quedarme.</p>`,
+            imageUrl: "https://picsum.photos/id/104/500/420",
+            caption: "⚡ primer impacto · mirada de fuego"
+        },
+        {
+            text: `<p>He caminado bajo lluvias de acero,<br>he roto mi rostro contra la noche varias veces.<br>Pero nunca <em>un susurro tuyo</em> me hizo temblar las manos<br>como cuando te dije —<strong>quédate esta vez</strong>—.</p>`,
+            imageUrl: "https://picsum.photos/id/76/500/420",
+            caption: "🌑 tormenta y refugio · manos que tiemblan"
+        },
+        {
+            text: `<p>No te prometo un jardín de pétalos falsos,<br>te ofrezco <strong>mi espalda para el frío, mis puños para tus miedos</strong>.<br>Porque el amor no es un poema bonito:<br>es despertar a las 3 a.m. y elegirte otra vez.</p>`,
+            imageUrl: "https://picsum.photos/id/123/500/420",
+            caption: "🗡️ lealtad de hombre · sin mentiras"
+        },
+        {
+            text: `<p>Tus cicatrices me parecen constelaciones,<br>y aprendí a quererlas antes que a tu sonrisa.<br><strong>Un hombre que ama de verdad no huye del caos</strong>,<br>baila con él, hasta volverlo calma.</p>`,
+            imageUrl: "https://picsum.photos/id/163/500/420",
+            caption: "🌌 cicatrices que beso · entre las sombras"
+        },
+        {
+            text: `<p>Dime que el destino es una excusa barata,<br>y que estás aquí porque <em>tus pies te trajeron a mi guerra</em>.<br>No me conformo con ser un buen recuerdo,<br>quiero ser <strong>el vicio del que no puedas rehabilitarte</strong>.</p>`,
+            imageUrl: "https://picsum.photos/id/147/500/420",
+            caption: "🔥 adicción sincera · vicio a dos"
+        },
+        {
+            text: `<p>Construiré un hogar con ladrillos de errores,<br>pero pondré tu nombre en cada grieta.<br>No soy un héroe, solo un hombre <strong>que aprendió a sangrar por lo que ama</strong>,<br>y a ti, morena, te llevo en los huesos.</p>`,
+            imageUrl: "https://picsum.photos/id/166/500/420",
+            caption: "🏚️ hogar de guerreros · sin armaduras"
+        },
+        {
+            text: `<p>Así que brindemos con vasos rotos,<br>con el coraje de quienes <strong>aman sin permiso</strong>.<br>Que la muerte nos encuentre abrazados,<br>y el mundo, entero, sepa que fuimos valientes.<br><br>— <em>esto no es un poema, es un juramento</em>.</p>`,
+            imageUrl: "https://picsum.photos/id/165/500/420",
+            caption: "🥃 juramento de hombre · eternidad ruda"
+        }
+    ];
+
+    // estado
+    let currentIdx = 0;
+    const total = poemVerses.length;
+
+    // elementos DOM
+    const poemDisplay = document.getElementById('poemDisplay');
+    const romanceImage = document.getElementById('romanceImage');
+    const imgCredits = document.getElementById('imgCredits');
+    const verseCounterSpan = document.getElementById('verseCounter');
+    const romanticHint = document.getElementById('romanticHint');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // función actualizar todo
+    function updateStory(index) {
+        if (index < 0) index = 0;
+        if (index >= total) index = total - 1;
+        currentIdx = index;
+        const verse = poemVerses[currentIdx];
+
+        // animación texto con fade
+        poemDisplay.style.opacity = '0';
+        setTimeout(() => {
+            poemDisplay.innerHTML = verse.text;
+            poemDisplay.style.opacity = '1';
+        }, 100);
+
+        // imagen con transición ruda
+        romanceImage.style.opacity = '0.6';
+        setTimeout(() => {
+            romanceImage.src = verse.imageUrl;
+            romanceImage.style.opacity = '1';
+        }, 140);
+        imgCredits.innerText = verse.caption;
+
+        // Contador con estilo de combate
+        const romanNumbers = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+        verseCounterSpan.innerText = `CANTO ${romanNumbers[currentIdx]} · ${total} VERSOS`;
+
+        // hint cambiante con actitud
+        if (currentIdx === 0) romanticHint.innerText = '⚔️ EL PRIMER GOLPE ⚔️';
+        else if (currentIdx === total-1) romanticHint.innerText = '🏆 JURAMENTO DE HOMBRE 🏆';
+        else romanticHint.innerText = '🔥 LA CARNE Y EL ALMA 🔥';
+
+        // manejar estados de botones
+        prevBtn.disabled = (currentIdx === 0);
+        nextBtn.disabled = (currentIdx === total-1);
+    }
+
+    // efectos extra de "sacudida" o llamarada al cambiar verso
+    function addFlareEffect() {
+        const container = document.querySelector('.story-container');
+        if (container) {
+            container.style.transform = 'scale(0.99)';
+            setTimeout(() => { container.style.transform = ''; }, 120);
+        }
+        // generar un "destello" de energía en el hint
+        const hint = document.getElementById('romanticHint');
+        hint.style.transition = '0.1s linear';
+        hint.style.textShadow = '0 0 6px #c55a42';
+        setTimeout(() => { hint.style.textShadow = ''; }, 200);
+        // crear un efecto de "chispa" animada en el footer
+        const footer = document.querySelector('.story-footer');
+        const spark = document.createElement('span');
+        spark.innerHTML = '⚡';
+        spark.style.position = 'fixed';
+        spark.style.left = Math.random() * window.innerWidth + 'px';
+        spark.style.bottom = '10px';
+        spark.style.fontSize = '1.2rem';
+        spark.style.opacity = '0.9';
+        spark.style.pointerEvents = 'none';
+        spark.style.zIndex = '999';
+        spark.style.fontWeight = 'bold';
+        spark.style.transition = 'all 1s ease-out';
+        document.body.appendChild(spark);
+        setTimeout(() => {
+            spark.style.transform = 'translateY(-100px) rotate(20deg)';
+            spark.style.opacity = '0';
+        }, 20);
+        setTimeout(() => spark.remove(), 1000);
+    }
+
+    // navegación
+    function nextVerse() {
+        if (currentIdx + 1 < total) {
+            updateStory(currentIdx + 1);
+            addFlareEffect();
+        } else {
+            romanticHint.innerText = '⛓️ ESTE ES EL ÚLTIMO FRAGMENTO ⛓️';
+            setTimeout(() => {
+                if (currentIdx === total-1) romanticHint.innerText = '🏆 JURAMENTO DE HOMBRE 🏆';
+            }, 1500);
+        }
+    }
+
+    function prevVerse() {
+        if (currentIdx - 1 >= 0) {
+            updateStory(currentIdx - 1);
+            addFlareEffect();
+        } else {
+            romanticHint.innerText = '⛓️ PRINCIPIO DE LA LLAMA ⛓️';
+            setTimeout(() => {
+                if (currentIdx === 0) romanticHint.innerText = '⚔️ EL PRIMER GOLPE ⚔️';
+            }, 1300);
+        }
+    }
+
+    function resetPoem() {
+        updateStory(0);
+        addFlareEffect();
+        romanticHint.innerText = '⚔️ REGRESAS AL ORIGEN ⚔️';
+        setTimeout(() => {
+            if (currentIdx === 0) romanticHint.innerText = '⚔️ EL PRIMER GOLPE ⚔️';
+        }, 1600);
+    }
+
+    // eventos
+    nextBtn.addEventListener('click', nextVerse);
+    prevBtn.addEventListener('click', prevVerse);
+    resetBtn.addEventListener('click', resetPoem);
+
+    // navegación por teclado (hombre máquina)
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            nextVerse();
+        } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            prevVerse();
+        } else if (e.key === 'Home') {
+            e.preventDefault();
+            resetPoem();
+        }
+    });
+
+    // precargar imagen con actualización inicial
+    window.addEventListener('load', () => {
+        updateStory(0);
+        // pequeño destello de inicio
+        const header = document.querySelector('.poem-header');
+        header.style.borderBottomColor = '#b54a38';
+        setTimeout(() => {
+            header.style.borderBottomColor = '#c44536';
+        }, 400);
+        console.log('⚡ POEMA DE HOMBRE · AMOR SIN DEBILIDADES ⚡');
+    });
+
+    // extra: doble clic en la imagen para un efecto visceral
+    romanceImage.addEventListener('dblclick', () => {
+        addFlareEffect();
+        romanticHint.innerText = '💢 SANGRE Y FUEGO 💢';
+        setTimeout(() => {
+            if (currentIdx === 0) romanticHint.innerText = '⚔️ EL PRIMER GOLPE ⚔️';
+            else if (currentIdx === total-1) romanticHint.innerText = '🏆 JURAMENTO DE HOMBRE 🏆';
+            else romanticHint.innerText = '🔥 LA CARNE Y EL ALMA 🔥';
+        }, 1800);
+    });
+
+    // efecto hover en botones para dar robustez
+    const allBtns = document.querySelectorAll('.btn');
+    allBtns.forEach(btn => {
+        btn.addEventListener('mouseenter', () => {
+            btn.style.transform = 'translateY(-2px)';
+        });
+        btn.addEventListener('mouseleave', () => {
+            btn.style.transform = '';
+        });
+    });
+</script>
+</body>
+</html>
